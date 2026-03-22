@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>トイレ掃除当番表ジェネレーター</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">自動生成Webアプリ</p>
+          <h1>トイレ掃除当番表ジェネレーター</h1>
+          <p class="hero-copy">
+            女性は週1回、男性はそれ以外の日を担当。休み・会社休業日を避け、今月の先頭担当者も指定できます。
+          </p>
+        </div>
+      </header>
+
+      <section class="card controls">
+        <div class="grid two-column">
+          <label>
+            対象月
+            <input id="monthInput" type="month" />
+          </label>
+          <label>
+            女性担当の曜日
+            <select id="femaleWeekday"></select>
+          </label>
+        </div>
+
+        <label>
+          会社の長期休暇日
+          <textarea
+            id="companyHolidays"
+            rows="4"
+            placeholder="1行に1日、またはカンマ区切りで入力\n例: 2026-05-03\n2026-05-04, 2026-05-05"
+          ></textarea>
+        </label>
+      </section>
+
+      <section class="grid two-column staff-section">
+        <div class="card">
+          <div class="section-title-row">
+            <h2>女性メンバー</h2>
+            <button id="addFemale" type="button">＋ 追加</button>
+          </div>
+          <label>
+            今月の先頭担当者
+            <select id="femaleStart"></select>
+          </label>
+          <div id="femaleList" class="staff-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title-row">
+            <h2>男性メンバー</h2>
+            <button id="addMale" type="button">＋ 追加</button>
+          </div>
+          <label>
+            今月の先頭担当者
+            <select id="maleStart"></select>
+          </label>
+          <div id="maleList" class="staff-list"></div>
+        </div>
+      </section>
+
+      <section class="card actions">
+        <button id="generateButton" class="primary" type="button">当番表を生成</button>
+        <button id="loadSample" type="button">サンプル読込</button>
+      </section>
+
+      <section class="card">
+        <div class="section-title-row">
+          <h2>生成結果</h2>
+          <button id="downloadCsv" type="button">CSVダウンロード</button>
+        </div>
+        <div id="summary" class="summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日付</th>
+                <th>曜日</th>
+                <th>区分</th>
+                <th>担当</th>
+                <th>備考</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="staffTemplate">
+      <article class="staff-card">
+        <div class="staff-header">
+          <strong class="staff-role-label"></strong>
+          <button class="danger remove-button" type="button">削除</button>
+        </div>
+        <label>
+          氏名
+          <input class="staff-name" type="text" placeholder="例: 山田 花子" />
+        </label>
+        <label>
+          休みの日
+          <textarea
+            class="staff-days-off"
+            rows="3"
+            placeholder="1行に1日、またはカンマ区切りで入力\n例: 2026-05-02\n2026-05-11"
+          ></textarea>
+        </label>
+      </article>
+    </template>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
